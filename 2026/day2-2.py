@@ -4,16 +4,13 @@ def distance(p):
     count = 0
     pos = 0
     for c in p:
-        if c == waypoints[pos]:
+        while True:
             pos += 1
             count += 1
             if pos == len(waypoints):
                 pos = 0
-        while waypoints[pos] != c:
-            pos += 1
-            count += 1
-            if pos == len(waypoints):
-                pos = 0
+            if waypoints[pos] == c:
+                break
     return count
 
 with open('input', 'r') as f:
